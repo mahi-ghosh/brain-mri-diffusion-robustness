@@ -1,0 +1,13 @@
+# Block 4: extra models, run after the 12 planned ones (docs/DECISIONS.md, entries 7 and 8). Labelled "extension" everywhere.
+# Kept apart from default.yaml so that file, and its fingerprint, stay exactly as they were for Blocks 1 to 3.
+runs:                                                  # in this order
+  - {kind: noise, level: 0.3, damage_seed: 1}          # two more random draws at the harshest noise level
+  - {kind: noise, level: 0.3, damage_seed: 2}
+  - {kind: quantization, level: 5, damage_seed: 0}     # midpoints between neighbouring original levels
+  - {kind: pruning, level: 20, damage_seed: 0}
+  - {kind: noise, level: 0.17, damage_seed: 0}         # same random draw as the original four noise levels
+  - {kind: pruning, level: 40, damage_seed: 0}
+  - {kind: quantization, level: 7, damage_seed: 0}
+  - {kind: noise, level: 0.055, damage_seed: 0}
+  - {kind: pruning, level: 60, damage_seed: 0}
+  - {kind: noise, level: 0.017, damage_seed: 0}

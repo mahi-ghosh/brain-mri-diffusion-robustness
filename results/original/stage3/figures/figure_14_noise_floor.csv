@@ -1,0 +1,13 @@
+policy,run_1,run_2,size,lesions,found_1_percent,found_2_percent,difference_percent,flips_percent,source
+b_recalibrated,undamaged_seed0,undamaged_seed1,all,698,47.56446991404012,47.99426934097421,0.42979942693409656,13.03724928366762,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed0,undamaged_seed1,small,458,34.06113537117904,35.37117903930131,1.3100436681222682,10.91703056768559,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed0,undamaged_seed1,medium,190,75.26315789473685,71.05263157894737,4.210526315789476,13.684210526315791,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed0,undamaged_seed1,large,50,66.0,76.0,9.999999999999998,30.0,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed0,undamaged_seed2,all,698,47.56446991404012,48.99713467048711,1.432664756446994,13.18051575931232,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed0,undamaged_seed2,small,458,34.06113537117904,35.80786026200873,1.7467248908296928,12.22707423580786,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed0,undamaged_seed2,medium,190,75.26315789473685,74.21052631578947,1.0526315789473717,11.578947368421053,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed0,undamaged_seed2,large,50,66.0,74.0,7.9999999999999964,28.000000000000004,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed1,undamaged_seed2,all,698,47.99426934097421,48.99713467048711,1.0028653295128975,14.183381088825215,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed1,undamaged_seed2,small,458,35.37117903930131,35.80786026200873,0.4366812227074246,13.973799126637553,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed1,undamaged_seed2,medium,190,71.05263157894737,74.21052631578947,3.157894736842104,12.631578947368421,results/original/stage2/noise_floor.csv
+b_recalibrated,undamaged_seed1,undamaged_seed2,large,50,76.0,74.0,2.0000000000000018,22.0,results/original/stage2/noise_floor.csv

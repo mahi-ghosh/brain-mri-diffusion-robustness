@@ -1,0 +1,15 @@
+torch
+torchvision
+lpips
+numpy
+scipy
+scikit-image
+opencv-python-headless
+nibabel
+antspyx
+h5py
+pandas
+PyYAML
+tqdm
+matplotlib
+pytest

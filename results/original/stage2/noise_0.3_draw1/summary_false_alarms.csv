@@ -1,0 +1,17 @@
+policy,counting,rule,cohort,slices,pixels_flagged,slices_with_any_flag,blobs_per_slice,slices_lost_flag,slices_gained_flag,model,damage,level,damage_seed,sampling_seed,config_sha256,commit,uncommitted_code
+a_keep,brain_oval,slice_conformal,healthy_test,100.0,0.0004760948171956609,0.37,0.64,0.0,24.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+a_keep,brain_oval,slice_conformal,lesion,431.0,0.0029524778004891457,0.6682134570765661,2.3457076566125292,9.0,126.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+a_keep,brain_oval,voxel_fpr,healthy_test,100.0,0.0295198875050221,1.0,26.33,0.0,0.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+a_keep,brain_oval,voxel_fpr,lesion,431.0,0.05898341583833397,1.0,40.80046403712297,0.0,0.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+a_keep,whole_image,slice_conformal,healthy_test,100.0,0.00010650585072139963,0.13,0.19,2.0,6.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+a_keep,whole_image,slice_conformal,lesion,431.0,0.0006510890702279366,0.45243619489559167,1.111368909512761,12.0,102.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+a_keep,whole_image,voxel_fpr,healthy_test,100.0,0.027761341689703487,1.0,38.47,0.0,0.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+a_keep,whole_image,voxel_fpr,lesion,431.0,0.04534425807368206,1.0,68.38979118329466,0.0,0.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+b_recalibrated,brain_oval,slice_conformal,healthy_test,100.0,0.000118521494576135,0.11,0.14,6.0,4.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+b_recalibrated,brain_oval,slice_conformal,lesion,431.0,0.0009911299221539909,0.31322505800464034,0.6403712296983759,60.0,24.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+b_recalibrated,brain_oval,voxel_fpr,healthy_test,100.0,0.013354760948171956,1.0,13.76,0.0,0.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+b_recalibrated,brain_oval,voxel_fpr,lesion,431.0,0.03109852502554421,1.0,25.034802784222737,0.0,0.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+b_recalibrated,whole_image,slice_conformal,healthy_test,100.0,5.44363237020487e-05,0.11,0.12,2.0,4.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+b_recalibrated,whole_image,slice_conformal,lesion,431.0,0.00039402765075164937,0.28074245939675174,0.568445475638051,32.0,48.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+b_recalibrated,whole_image,voxel_fpr,healthy_test,100.0,0.012736916347938047,1.0,21.21,0.0,0.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False
+b_recalibrated,whole_image,voxel_fpr,lesion,431.0,0.023765084044433,1.0,44.08352668213457,0.0,0.0,noise_0.3_draw1,noise,0.3,1,0,ad438e6c870a0e05,ca9cbbd4ae5f1f78e17323a79c5eac3319040cd0,False

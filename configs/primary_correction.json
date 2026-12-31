@@ -1,0 +1,9 @@
+{
+  "analysis": "canary_primary_correction",
+  "entry": 15,
+  "fix_commit": "987baae716a52a0c1d4627d5fb4bf7570ee12013",
+  "code_commit": "28752bf2d61ed4e0f901ed94661c9accbe97771a",
+  "original_summary_sha256": "da9581ce51f66d9699001d823d11e473d47639a8dfed644e6787060534a4d3f2",
+  "approved_by": "Approved on 29 December 2026, before the run.",
+  "approved_on": "29 December 2026, 13:58 EST"
+}

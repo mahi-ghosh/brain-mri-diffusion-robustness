@@ -1,0 +1,11 @@
+version,signal,levels,types_positive,all_three_types_positive,p_shuffled_within_type,p_shuffled_within_type_holm,analysis
+all_models,recon_error,12,3,True,0.007649923500764992,0.026719732802671974,"primary, pre-registered; conservative sensitivity versions, no verdict"
+all_models,q99,12,3,True,0.006679933200667993,0.026719732802671974,"primary, pre-registered; conservative sensitivity versions, no verdict"
+all_models,q999,12,3,True,0.008609913900860992,0.026719732802671974,"primary, pre-registered; conservative sensitivity versions, no verdict"
+all_models,flagged_share,12,3,True,0.0068499315006849935,0.026719732802671974,"primary, pre-registered; conservative sensitivity versions, no verdict"
+all_models,mask_share,12,3,True,0.0012299877001229987,0.006149938500614994,"primary, pre-registered; conservative sensitivity versions, no verdict"
+without_collapsed,recon_error,11,3,True,0.013849861501384985,0.04043959560404396,"primary, pre-registered; conservative sensitivity versions, no verdict"
+without_collapsed,q99,11,3,True,0.01010989890101099,0.04043959560404396,"primary, pre-registered; conservative sensitivity versions, no verdict"
+without_collapsed,q999,11,3,True,0.013179868201317987,0.04043959560404396,"primary, pre-registered; conservative sensitivity versions, no verdict"
+without_collapsed,flagged_share,11,3,True,0.01052989470105299,0.04043959560404396,"primary, pre-registered; conservative sensitivity versions, no verdict"
+without_collapsed,mask_share,11,3,True,0.0031999680003199967,0.015999840001599985,"primary, pre-registered; conservative sensitivity versions, no verdict"

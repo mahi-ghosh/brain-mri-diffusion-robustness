@@ -1,0 +1,58 @@
+# Python, environment, cache and local files
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.DS_Store
+Thumbs.db
+/backup/
+
+# NEVER commit data or weights (fastMRI forbids redistribution)
+# Anchored to the root so that third_party/autoDDPM/data/ (split lists) stays tracked
+/data/
+/weights/
+atlas 2.0/
+face_scans/
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.h5
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.dcm
+*.tar
+*.tar.gz
+*.tar.xz
+
+# Results: ignored by default, except the summary tables and figures of the original study
+/results/*
+!/results/original/
+/results/original/*
+
+!/results/original/stage1/
+/results/original/stage1/*
+!/results/original/stage1/lesions_summary.csv
+!/results/original/stage1/false_alarms.csv
+
+!/results/original/stage2/
+/results/original/stage2/*
+!/results/original/stage2/endpoint_floor.csv
+!/results/original/stage2/noise_floor.csv
+!/results/original/stage2/endpoints.csv
+!/results/original/stage2/*/
+/results/original/stage2/*/*
+!/results/original/stage2/*/summary_lesions.csv
+!/results/original/stage2/*/summary_false_alarms.csv
+!/results/original/stage2/*/thresholds.csv
+
+!/results/original/stage3/
+/results/original/stage3/*
+!/results/original/stage3/canary_primary_correction/
+!/results/original/stage3/canary_primary/
+!/results/original/stage3/canary_extension/
+!/results/original/stage3/figures/

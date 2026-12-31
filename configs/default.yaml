@@ -1,0 +1,107 @@
+# Every level, seed and size used in the study lives here. Nothing is hard-coded elsewhere.
+seeds:
+  inference: [0]        # random noise used by the diffusion model; add seeds to measure run-to-run variation
+  damage: [0]           # random numbers used by the Gaussian weight-noise damage
+
+model:
+  weights: weights/autoddpm/latest_model.pt
+  torch_home: weights/torch_home      # holds the SqueezeNet file used by LPIPS
+  lpips_weights: weights/lpips/squeeze_v0.1.pth
+  image_size: 128
+  batch_size: 8
+  noise_level_recon: 200              # AutoDDPM's published settings
+  noise_level_inpaint: 50
+  resample_steps: 5
+  masking_threshold: 0.13             # AutoDDPM's INTERNAL threshold (see docs/STAGE0_REPORT.md)
+
+damage:
+  min_ndim: 2                         # damage weight matrices/kernels only, not biases or norm layers
+  quantization_bits: [8, 6, 4, 3]
+  pruning_percent: [10, 30, 50, 70]
+  noise_std_fraction: [0.01, 0.03, 0.1, 0.3]
+
+metrics:
+  min_overlap_fraction: 0.1           # lesion is "detected" if at least this share of its pixels is flagged
+  size_bin_edges: [71, 570]           # pixels at 128x128: small < 71 <= medium < 570 <= large
+  size_bin_names: [small, medium, large]
+
+thresholds:                           # calibrated on HEALTHY scans only
+  voxel_fpr: 0.01                     # allowed share of counted healthy pixels flagged (see report: 0.05 can give a threshold of 0)
+  slice_alpha: 0.10                   # allowed share of healthy slices with any flagged pixel
+  counting: [brain_oval, whole_image] # which pixels count; the first is the main analysis (docs/DECISIONS.md, entry 2)
+  foreground_intensity: 0.05          # whole_image only: pixels brighter than this count, scalp and skull included
+
+stage1:                               # undamaged model on real scans (docs/DECISIONS.md, entry 3)
+  split_seed: 0
+  n_reset_internal: 40                # healthy scans that reset the model's internal threshold
+  n_calibration: 50                   # healthy scans that set the detection thresholds
+  n_healthy_test: 100                 # healthy scans that measure false alarms
+  internal_fpr: 0.05                  # share of healthy pixels allowed above the internal threshold (authors' README)
+  floor_sensitivity: 0.20             # below this = "too few lesions": stop
+  bootstrap: 2000
+
+stage2:                               # damaged models on real scans (docs/DECISIONS.md, entry 4)
+  undamaged_extra_seeds: [1, 2]       # 2a: same model, different sampling randomness
+  overlaps: [0.1, 0.5]                # share of a lesion that must be flagged; the first is the main result
+  chance_partners: 20                 # other patients' maps used in the chance check
+  noise_floor_max_difference: 0.05    # pause before 2b if two undamaged runs differ more than this in lesions found ...
+  noise_floor_max_flips: 0.15         # ... or if more than this share of lesions flips between them
+  collapse_correlation: 0.2           # collapsed = median input/rebuild correlation on the 100 healthy scans below this
+  dry_run_scans: 2                    # timing trial, taken from the healthy scans that are otherwise unused
+  min_free_gb: 20                     # pause below this
+  hot_c: 85                           # pause if the GPU stays above this ...
+  hot_minutes: 3                      # ... for this long
+  cool_c: 75                          # continue at or below this
+
+backup:                               # at each checkpoint, by scripts/backup_results.py
+  folder: C:/repos/brain-mri-diffusion-robustness-backup
+  min_free_gb: 20                     # no backup if it would leave less than this
+
+canary:                               # Stage 3 only; fixed before any damaged model ran (docs/DECISIONS.md, entry 4, F)
+  signals: [recon_error, q99, q999, flagged_share, mask_share]
+  min_correlation: 0.7
+  max_p: 0.05                         # after Holm correction, one test per signal
+  permutations: 100000
+  resamples: 2000
+  min_models: 8
+  seed: 0
+
+synthetic:                            # rehearsal on fake slices only
+  n_calibration: 10                   # 9 is the minimum for slice_alpha 0.10
+  n_healthy_test: 3
+  n_lesion: 3
+  seed: 123
+  lesion_radii: [3, 7, 14]
+  short_schedule: {noise_level_recon: 20, noise_level_inpaint: 5, resample_steps: 1}
+
+atlas:                                # ATLAS R2.0, the 655 public training scans
+  archive: data/atlas_r2.0/atlas2.tar.gz
+  prepared_dir: data/processed/atlas_r2.0
+  expected_scans: 655
+  expected_shape: [197, 233, 189]
+  expected_origin: [-98, -134, -72]
+  slice_index: 95                     # the slice named in AutoDDPM's own file lists
+  intensity_percentile: 98            # as in the AutoDDPM paper
+  main_scaling: brain                 # percentile inside brain_centre/brain_radii below; see docs/DECISIONS.md, entry 1
+  comparison_scaling: slice           # the paper's whole-slice percentile; undamaged model only, in Stage 1
+  defacing:                           # exclusion rule; chosen by looking at images only, never at lesion masks
+    brain_centre: [98, 117]           # oval over the brain on this slice, in voxels (1 voxel = 1 mm)
+    brain_radii: [64, 82]
+    min_solid_width: 3                # ignore blank specks and lines thinner than this
+    exclude_area_mm2: 50              # exclude if a solid blank patch in the oval is at least this big
+
+align:                                # healthy scans -> ATLAS space
+  template: data/processed/mni_template.nii.gz   # copied from the ATLAS R2.0 archive
+  seed: 1                             # must not be 0: ANTs reads 0 as "different every time"
+  workers: 10                         # scans aligned at the same time
+  estimate_mm: 2                      # work out the move on 2 mm copies, apply it at full size
+  n4_shrink: 6                        # brightness correction (N4); 6 is as good as 4 here and 4x faster
+  n4_iterations: [50, 50, 50, 50]
+  n4_tolerance: 0.0001
+  min_score: 0.3                      # match with the template below this = exclude as badly aligned
+
+dlbs:                                 # Dallas Lifespan Brain Study: healthy people, first visit
+  folder: data/dlbs
+  prepared_dir: data/processed/dlbs
+  expected_people: 464
+  min_age: 50                         # the main analysis uses people this age and older

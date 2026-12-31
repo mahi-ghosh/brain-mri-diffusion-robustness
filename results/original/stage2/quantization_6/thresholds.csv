@@ -1,0 +1,9 @@
+policy,counting,rule,threshold,healthy_scans_used,set_on_model,model,damage,level,damage_seed,sampling_seed,config_sha256,commit,uncommitted_code
+a_keep,brain_oval,voxel_fpr,0.04651574045419693,50,undamaged_seed0,quantization_6,quantization,6,0,0,ad438e6c870a0e05,48f44894c7479f9f7b9520406867ff0fec4d85a2,False
+a_keep,brain_oval,slice_conformal,0.1411450356245041,50,undamaged_seed0,quantization_6,quantization,6,0,0,ad438e6c870a0e05,48f44894c7479f9f7b9520406867ff0fec4d85a2,False
+a_keep,whole_image,voxel_fpr,0.040011513978242874,50,undamaged_seed0,quantization_6,quantization,6,0,0,ad438e6c870a0e05,48f44894c7479f9f7b9520406867ff0fec4d85a2,False
+a_keep,whole_image,slice_conformal,0.1707286834716797,50,undamaged_seed0,quantization_6,quantization,6,0,0,ad438e6c870a0e05,48f44894c7479f9f7b9520406867ff0fec4d85a2,False
+b_recalibrated,brain_oval,voxel_fpr,0.04691503569483757,50,quantization_6,quantization_6,quantization,6,0,0,ad438e6c870a0e05,48f44894c7479f9f7b9520406867ff0fec4d85a2,False
+b_recalibrated,brain_oval,slice_conformal,0.143353670835495,50,quantization_6,quantization_6,quantization,6,0,0,ad438e6c870a0e05,48f44894c7479f9f7b9520406867ff0fec4d85a2,False
+b_recalibrated,whole_image,voxel_fpr,0.040321409702301025,50,quantization_6,quantization_6,quantization,6,0,0,ad438e6c870a0e05,48f44894c7479f9f7b9520406867ff0fec4d85a2,False
+b_recalibrated,whole_image,slice_conformal,0.17182299494743347,50,quantization_6,quantization_6,quantization,6,0,0,ad438e6c870a0e05,48f44894c7479f9f7b9520406867ff0fec4d85a2,False

@@ -1,0 +1,6 @@
+quantity,value,source
+random seed of the made-up slice,7.0,"made-up picture (src/bmdr/synthetic.py); schematic, synthetic slice, not a patient scan; no model was run"
+threshold used in the drawing,0.12,"made-up picture (src/bmdr/synthetic.py); schematic, synthetic slice, not a patient scan; no model was run"
+lesion pixels,256.0,"made-up picture (src/bmdr/synthetic.py); schematic, synthetic slice, not a patient scan; no model was run"
+flagged pixels,412.0,"made-up picture (src/bmdr/synthetic.py); schematic, synthetic slice, not a patient scan; no model was run"
+flagged pixels on the lesion,256.0,"made-up picture (src/bmdr/synthetic.py); schematic, synthetic slice, not a patient scan; no model was run"
